@@ -22,37 +22,50 @@ The document segmentation application runs in a web browser, and takes the user 
 
 # Creating a Project
 From the application home page, select the New Project button, then choose a PDF to upload.
-Once your PDF is uploaded, you will be taken to the Project page. By default, your project will take the name of the PDF you uploaded. To **rename **your project, click the pencil icon near the project name. 
+Once your PDF is uploaded, you will be taken to the Project page. 
 
-![Screenshot of the project page](https://user-images.githubusercontent.com/7800842/233429711-88031fe3-9056-414e-9d66-087d7fe89c14.png)
+<br><img src="https://github.com/lizfischer/document-segmentation/assets/7800842/cf119717-c8d8-44c6-9dba-3fa181c4592e" width="50%">
+
+By default, your project will take the name of the PDF you uploaded. To **rename** your project, click the pencil icon near the project name. 
+
+<br><img src="https://user-images.githubusercontent.com/7800842/233429711-88031fe3-9056-414e-9d66-087d7fe89c14.png"  width="50%">
 
 # PDF Segmentation Pipeline
-![image](https://user-images.githubusercontent.com/7800842/233430310-903f4995-a114-4e3c-8fad-e6b4f6fd3bb2.png)
+To begin segmenting your PDF, choose "Start/Resume Workflow" from the project page. If you're just beginning a project, this button will drop you at the start of the segmentation workflow. If you're coming back to previously-started work, it will drop you at the first uncompleted workflow step. 
+
+To navigate between workflow steps at any time (to, for example, correct some mistake), click the name of the step below the project title while in the workflow:
+<br><img src="https://user-images.githubusercontent.com/7800842/233430310-903f4995-a114-4e3c-8fad-e6b4f6fd3bb2.png" width="50%">
 
 ## Extract Images
-![image](https://user-images.githubusercontent.com/7800842/233430358-f7734064-a8b0-446b-879a-1cfc8bf428ba.png)
+To begin the conversion of your PDF to images that can be processed by the tool, click "Start conversion" in the Extract Images workflow step. When conversion is complete, click "Next step."
+<br><img src="https://user-images.githubusercontent.com/7800842/233430358-f7734064-a8b0-446b-879a-1cfc8bf428ba.png" width="50%">
 
 ## Split Pages
-![image](https://user-images.githubusercontent.com/7800842/233430550-0f4f56a0-fac6-4fd0-831f-eb52c7da608e.png)
-![image](https://user-images.githubusercontent.com/7800842/233430641-b74ae447-8dac-41c0-93a5-be51e919d2f9.png)
+The Split Pages step is for dividing two-up scans, or one-up scans of texts that use a multi-column layout. If your PDF has more than two columns of text, please use an external PDF editor to split the content so there is only one or two columns per page.*
+
+If your PDF has two columns of text, adjust the location of the yellow split indicator line by changing the percentage value in the text box & clicking "test value." When you've found a value that cleanly divides your pages in the appropriate location, click "Commit"
+<br><img src="https://user-images.githubusercontent.com/7800842/233430641-b74ae447-8dac-41c0-93a5-be51e919d2f9.png" width="50%">
+
+*in theory, you can use this to split pages with any number of columns equal to a power of two, but layouts of 4 or more columns are rare.
 
 ## Binarize
-![image](https://user-images.githubusercontent.com/7800842/233430859-4bb75b7b-d40a-4f3f-ba22-105a5613491f.png)
+Once the PDF has been split to one column per image, the images must be converted from color or grayscale to strictly black-and-white. This is called [binarization](https://reference.wolfram.com/language/ref/Binarize.html). Simply press the "Start Binarization" button and wait for processing to finish.
+<br><img src="https://user-images.githubusercontent.com/7800842/233430859-4bb75b7b-d40a-4f3f-ba22-105a5613491f.png" width="50%">
 
 ## Experiment with Thresholds
-![image](https://user-images.githubusercontent.com/7800842/233444209-71b86f45-5a35-460b-aa48-d02ed169b3d6.png)
+<br><img src="https://user-images.githubusercontent.com/7800842/233444209-71b86f45-5a35-460b-aa48-d02ed169b3d6.png" width="50%">
 
 ## Build Rules & Separate
-![image](https://user-images.githubusercontent.com/7800842/233445028-867a8a65-b204-4500-b1b6-eb1c4b8be06e.png)
+<br><img src="https://user-images.githubusercontent.com/7800842/233445028-867a8a65-b204-4500-b1b6-eb1c4b8be06e.png" width="50%">
 
 ## Export Data
-![image](https://user-images.githubusercontent.com/7800842/233445647-f2afe7cb-055d-438e-87b2-fff6bc44b47b.png)
-![image](https://user-images.githubusercontent.com/7800842/233445754-41ac7b0c-9d20-4304-96d8-90baae06ee17.png)
+<br><img src="https://user-images.githubusercontent.com/7800842/233445647-f2afe7cb-055d-438e-87b2-fff6bc44b47b.png" width="50%">
+<br><img src="https://user-images.githubusercontent.com/7800842/233445754-41ac7b0c-9d20-4304-96d8-90baae06ee17.png" width="50%">
 
 ## Edit Entries
-![image](https://user-images.githubusercontent.com/7800842/233446492-6ac29ea0-874d-4759-ba19-aac761a422f1.png)
+<br><img src="https://user-images.githubusercontent.com/7800842/233446492-6ac29ea0-874d-4759-ba19-aac761a422f1.png" width="50%">
 
-![image](https://user-images.githubusercontent.com/7800842/233446291-040c1f0f-449b-4ecc-9801-306677be81b8.png)
+<br><img src="https://user-images.githubusercontent.com/7800842/233446291-040c1f0f-449b-4ecc-9801-306677be81b8.png" width="50%">
 
-![image](https://user-images.githubusercontent.com/7800842/233445876-d9af2629-cddb-48ec-9c13-fd66a4af868e.png)
-![image](https://user-images.githubusercontent.com/7800842/233446145-1506862b-4298-4fb2-abe7-9ba3206a5668.png)
+<br><img src="https://user-images.githubusercontent.com/7800842/233445876-d9af2629-cddb-48ec-9c13-fd66a4af868e.png" width="50%">
+<br><img src="https://user-images.githubusercontent.com/7800842/233446145-1506862b-4298-4fb2-abe7-9ba3206a5668.png" width="50%">
