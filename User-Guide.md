@@ -22,7 +22,7 @@ The document segmentation application runs in a web browser, and takes the user 
 
 # Creating a Project
 From the application home page, select the New Project button, then choose a PDF to upload.
-Once your PDF is uploaded, you will be taken to the Project page. By default, your project will take the name of the PDF you uploaded. To rename your project, click the pencil icon near the project name. 
+Once your PDF is uploaded, you will be taken to the Project page. By default, your project will take the name of the PDF you uploaded. To **rename **your project, click the pencil icon near the project name. 
 
 ![Screenshot of the project page](https://user-images.githubusercontent.com/7800842/233429711-88031fe3-9056-414e-9d66-087d7fe89c14.png)
 
