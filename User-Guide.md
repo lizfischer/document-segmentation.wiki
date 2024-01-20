@@ -1,4 +1,23 @@
 # Workflow overview
+The document segmentation application runs in a web browser, and takes the user through the following workflow:
+1. **Extract Images**: A PDF is converted into a series of JPG images.
+
+2. **Split Pages**: If there are two columns of text on a page, you indicate where on the image the column divide is, and the software splits each image into two separate images.
+
+3. **Binarize Images**: Images are converted from color or grayscale to binary matrices (i.e., each pixel becomes fully black or fully white.)
+
+4. **Experiment with thresholds**: Adjust two parameters until gap detection returns the desired results: the width of a gap in pixels, and the “blankness sensitivity”—the percentage of pixels in a horizontal slice of the image that can be black for that space to still be considered “blank.”
+
+5. **Build rules & separate**: Using the thresholds you settled on in the previous step, build three rules for segmentation: 
+    * Which (if any) text should be ignored at the top or bottom of each page,
+    * Which gaps indicate the start of a new entry, and
+    * What happens at the start of a new page—always start a new entry, never start a new entry, or start a new entry if the text matches a specified pattern.
+
+    Once these rules are set, the software OCRs each image and divides the OCRed text based on the segmentation rules.
+
+6. **Export data**: Download a zipped folder containing one text file for each segment of your document.
+
+7. **Edit Entries** (optional): You may review OCR and segmentation results side by side with the original image and make manual corrections to the OCR text or the segmentation splits (by joining, splitting, or deleting segments). You may also specify a custom identifier for each segment. 
 
 
 # Creating a Project
