@@ -7,10 +7,6 @@ Once your PDF is uploaded, you will be taken to the Project page. By default, yo
 
 ![Screenshot of the project page](https://user-images.githubusercontent.com/7800842/233429711-88031fe3-9056-414e-9d66-087d7fe89c14.png)
 
-# Basic Method
-## Detecting Whitespace
-## Classifying Whitespace
-
 # PDF Segmentation Pipeline
 ![image](https://user-images.githubusercontent.com/7800842/233430310-903f4995-a114-4e3c-8fad-e6b4f6fd3bb2.png)
 
