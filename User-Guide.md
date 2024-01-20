@@ -1,4 +1,6 @@
-Welcome to the document-segmentation wiki!
+# Workflow overview
+
+
 # Creating a Project
 From the application home page, select the New Project button, then choose a PDF to upload.
 Once your PDF is uploaded, you will be taken to the Project page. By default, your project will take the name of the PDF you uploaded. To rename your project, click the pencil icon near the project name. 
