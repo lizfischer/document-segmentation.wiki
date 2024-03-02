@@ -20,6 +20,7 @@ The document segmentation application runs in a web browser, and takes the user 
 7. **Edit Entries** (optional): You may review OCR and segmentation results side by side with the original image and make manual corrections to the OCR text or the segmentation splits (by joining, splitting, or deleting segments). You may also specify a custom identifier for each segment. 
 
 
+
 # Creating a Project
 From the application home page, select the New Project button, then choose a PDF to upload.
 Once your PDF is uploaded, you will be taken to the Project page. 
@@ -53,19 +54,55 @@ Once the PDF has been split to one column per image, the images must be converte
 <br><img src="https://user-images.githubusercontent.com/7800842/233430859-4bb75b7b-d40a-4f3f-ba22-105a5613491f.png" width="50%">
 
 ## Experiment with Thresholds
+Following binarization, you have the chance to experiment with different settings to find the right gap size and sensitivity to correctly delineate the pieces of the page you wish to separate. 
+
+Adjust the minimum width and blankness sensitivity, clicking "Test thresholds" between each adjustment, until the preview shows lines at the places you want the tool to split your document. 
+You may need different settings to cut off the header or footer than you do for the main body text--in the following step, you'll have the opportunity to exclude text above and/or a gap with certain settings, and to split the page into documents based on a separate pair of settings.
+
+When you've found the settings that produce the results you'd like, note them down and continue to the next step.
 <br><img src="https://user-images.githubusercontent.com/7800842/233444209-71b86f45-5a35-460b-aa48-d02ed169b3d6.png" width="50%">
 
-## Build Rules & Separate
+## Build Rules & Separatex
+In the Bulild Rules step, use the settings you discovered during Experiment with Thresholds to split your document into individual entries.
+
+If you wish to ignore headers or footers, use the "Ignore text above/below" to sepcify which text to discard. In the example below, the tool will discard any text above the upper-most gap that is at least 20 pixels (a header), and below the last gap with the same settings (a footer). 
+*Note: Upper and lower margins do not count as gaps-- a gap is defined as space between lines of text*   
+
+Next, specify the whitespace rule for splitting entries, and what the tools should do at the start of a new page. Start-of-page options include:
+ - Always split: Entries never carry over from the previous page
+ - Never split: Entries always carry over from the previous page
+ - Regex: Start a new entry if the first line of text on a page matches the specified regular expression. *Tip: for testing your regular expressions, try [Regex101](https://regex101.com/)* 
+
+Once you've entered all rules, click Submit to begin processing. 
 <br><img src="https://user-images.githubusercontent.com/7800842/233445028-867a8a65-b204-4500-b1b6-eb1c4b8be06e.png" width="50%">
 
 ## Export Data
+Once segmentation has finished, you'll have the opportunity to export the segmented entries. You can return to this step at any time by clicking Export Data from the workflow progress bar at the top of the screen.  
 <br><img src="https://user-images.githubusercontent.com/7800842/233445647-f2afe7cb-055d-438e-87b2-fff6bc44b47b.png" width="50%">
+
+The export includes the OCR text of each detected entry as a separate `.txt` file. File names follow the format of `Project Name_entry-#`
 <br><img src="https://user-images.githubusercontent.com/7800842/233445754-41ac7b0c-9d20-4304-96d8-90baae06ee17.png" width="50%">
 
 ## Edit Entries
+Edit Entries allows you to:
+- Correct the OCR text of entries
+- Merge entries that were incorrectly split
+- Split entries that were incorrectly _not_ split
+- Delete an entry
+- Add an identifier to an individual entry, which will be reflected in the file name on export.
 <br><img src="https://user-images.githubusercontent.com/7800842/233446492-6ac29ea0-874d-4759-ba19-aac761a422f1.png" width="50%">
 
+In order, the controls are:
 <br><img src="https://user-images.githubusercontent.com/7800842/233446291-040c1f0f-449b-4ecc-9801-306677be81b8.png" width="50%">
 
-<br><img src="https://user-images.githubusercontent.com/7800842/233445876-d9af2629-cddb-48ec-9c13-fd66a4af868e.png" width="50%">
+- undo (revert changes made since you last saved); 
+- save current entry
+- delete current entry
+- split entry at cursor
+- merge entry with previous
+- find and replace text in current entry
+- next entry
+- previous entry
+
+Split entry at cursor will create a new entry after the current one using any text _after_ the current cursor location in the editing window.
 <br><img src="https://user-images.githubusercontent.com/7800842/233446145-1506862b-4298-4fb2-abe7-9ba3206a5668.png" width="50%">
